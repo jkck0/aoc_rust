@@ -30,7 +30,7 @@ fn main() {
         };
 
         let (part1, part2) = func(&data);
-        println!("Day {day}");
+        println!("{year} Day {day}");
         println!("Part 1: {part1}");
         println!("Part 2: {part2}");
         println!()

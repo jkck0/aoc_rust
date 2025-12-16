@@ -79,7 +79,10 @@ pub fn part1(input: &Input) -> u16 {
 
         if region_area < minimum_area {
             continue;
-        } else if region_area >= maximum_area {
+        }
+        // Round down the width and height to the nearest multiple of 3 to remove area
+        // that cannot be taken up by presents
+        else if (region.width / 3 * 3) * (region.height / 3 * 3) >= maximum_area {
             valid_regions += 1;
             continue;
         } else {

@@ -13,7 +13,7 @@ fn main() {
     let year = args.nth(1).and_then(|year| year.parse().ok());
     let day = args.next().and_then(|day| day.parse().ok());
 
-    let problems = vec![year2015(), year2025()];
+    let problems = vec![year2015(), year2025(), year2026()];
 
     let problems = problems
         .into_iter()
@@ -92,4 +92,9 @@ gen_problems!(
 gen_problems!(
     year2025
     day01, day02, day03, day04, day05, day06, day07, day08, day09, day10, day11, day12
+);
+
+gen_problems!(
+    year2026
+    day01
 );

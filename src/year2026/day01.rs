@@ -1,25 +1,7 @@
-use std::collections::{BinaryHeap, HashMap};
+use std::collections::HashMap;
 
 pub fn parse(input: &str) -> Vec<u32> {
     input.lines().map(|l| l.parse().unwrap()).collect()
-}
-
-#[derive(PartialEq, Eq)]
-struct HeapEntry {
-    id: u32,
-    freq: i32,
-}
-
-impl Ord for HeapEntry {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.freq.cmp(&other.freq)
-    }
-}
-
-impl PartialOrd for HeapEntry {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.freq.partial_cmp(&other.freq)
-    }
 }
 
 fn get_counts(ids: &[u32]) -> HashMap<u32, i32> {
@@ -34,22 +16,17 @@ fn get_counts(ids: &[u32]) -> HashMap<u32, i32> {
     counts
 }
 
-fn id_product(counts: &mut HashMap<u32, i32>, n: usize, reverse: bool) -> u32 {
-    let mut heap: BinaryHeap<HeapEntry> = BinaryHeap::new();
-    for (id, freq) in counts.drain() {
-        heap.push(HeapEntry {
-            id,
-            freq: if reverse { -freq } else { freq },
-        });
-    }
+fn id_product(counts: &mut HashMap<u32, i32>, n: usize, smallest: bool) -> u32 {
+    let mut pairs = counts.drain().collect::<Vec<_>>();
 
-    let mut product = 1;
-    for _ in 0..n {
-        let id = heap.pop().unwrap().id;
-        product *= id;
-    }
-
-    product
+    // `select_nth_unstable(index)` finds what element of the slice would
+    // be at the given index if the slice were sorted and returns it, along
+    // with two slices, containing elements <= and >= the found element.
+    // These slices are not sorted, but to calculate the product, they
+    // don't need to be.
+    let (ids, _, _) =
+        pairs.select_nth_unstable_by_key(n, |&(_, freq)| if smallest { freq } else { -freq });
+    ids.iter().map(|(id, _)| id).product()
 }
 
 pub fn part1(ids: &[u32]) -> u32 {

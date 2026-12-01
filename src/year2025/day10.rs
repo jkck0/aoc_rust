@@ -1,4 +1,4 @@
-use std::{cmp::min, u32};
+use std::cmp::min;
 
 use z3::{Optimize, SatResult, ast::Int};
 

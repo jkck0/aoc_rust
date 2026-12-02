@@ -38,3 +38,94 @@ pub fn part2(ids: &[u32]) -> u32 {
     let mut counts = get_counts(ids);
     id_product(&mut counts, 3, true)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_parse() {
+        let input = "57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76";
+
+        assert_eq!(
+            parse(input),
+            vec![
+                57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76
+            ]
+        )
+    }
+
+    #[test]
+    fn test_part1() {
+        let input = "57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76";
+
+        assert_eq!(part1(&parse(input)), 186276);
+    }
+
+    #[test]
+    fn test_part2() {
+        let input = "57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76";
+
+        assert_eq!(part2(&parse(input)), 193050);
+    }
+}

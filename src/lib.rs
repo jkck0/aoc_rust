@@ -24,5 +24,5 @@ year!(
 
 year!(
     year2026
-    day01, day02
+    day01, day02, day03
 );

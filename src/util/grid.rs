@@ -44,6 +44,20 @@ impl<T> IndexMut<Point> for Grid<T> {
     }
 }
 
+impl<T> Index<(usize, usize)> for Grid<T> {
+    type Output = T;
+
+    fn index(&self, point: (usize, usize)) -> &Self::Output {
+        &self.data[point.0 + point.1 * self.width]
+    }
+}
+
+impl<T> IndexMut<(usize, usize)> for Grid<T> {
+    fn index_mut(&mut self, point: (usize, usize)) -> &mut Self::Output {
+        &mut self.data[point.0 + point.1 * self.width]
+    }
+}
+
 #[derive(Debug, PartialEq, Eq)]
 pub struct ParseGridError;
 impl Grid<u8> {
